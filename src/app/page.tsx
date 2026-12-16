@@ -1,9 +1,30 @@
 import Image from "next/image";
 import { profile, about, award, cases, skills } from "@/content";
 
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.fullName,
+  alternateName: profile.name,
+  jobTitle: profile.role,
+  url: "https://gordeusdev.vercel.app",
+  image: "https://gordeusdev.vercel.app/perfil.jpg",
+  email: `mailto:${profile.email}`,
+  address: { "@type": "PostalAddress", addressLocality: "Belo Horizonte", addressRegion: "MG", addressCountry: "BR" },
+  worksFor: { "@type": "Organization", name: "Aure Digital" },
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Universidade FUMEC" },
+  award: `${award.title} (${award.issuer})`,
+  knowsAbout: ["TypeScript", "Node.js", "Next.js", "React", "PostgreSQL", "Segurança de aplicações"],
+  sameAs: [profile.linkedin, profile.github],
+};
+
 export default function Home() {
   return (
     <main className="page">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+      />
       <header className="top">
         <a href="#" className="brand">{profile.name}</a>
         <nav>
