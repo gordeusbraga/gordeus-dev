@@ -1,24 +1,109 @@
-import Navbar from "@/components/layout/Navbar";
-import Hero from "@/components/sections/Hero";
-import About from "@/components/sections/About";
-import Projects from "@/components/sections/Projects";
-import Contact from "@/components/sections/Contact";
-import BackgroundLines from "@/components/ui/BackgroundLines";
+import Image from "next/image";
+import { profile, about, award, cases, skills } from "@/content";
 
 export default function Home() {
   return (
-    <main className="bg-dark min-h-screen relative selection:bg-neon selection:text-black">
+    <main className="page">
+      <header className="top">
+        <a href="#" className="brand">{profile.name}</a>
+        <nav>
+          <a href="#sobre">Sobre</a>
+          <a href="#trabalho">Trabalho</a>
+          <a href="#contato">Contato</a>
+        </nav>
+      </header>
 
-      <BackgroundLines />
+      <section className="intro">
+        <Image
+          src="/perfil.jpg"
+          alt={profile.fullName}
+          width={112}
+          height={112}
+          className="photo"
+          priority
+        />
+        <div>
+          <h1>{profile.fullName}</h1>
+          <p className="role">{profile.role}</p>
+          <p className="lead">
+            Construo sistemas web de ponta a ponta, com foco em banco de dados,
+            integrações e segurança. Hoje na Aure Digital, em {profile.location}.
+          </p>
+          <p className="links">
+            <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+            <a href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
+            <a href={`mailto:${profile.email}`}>E-mail</a>
+            <a href={profile.resume} download>Currículo (PDF)</a>
+          </p>
+        </div>
+      </section>
 
-      <div className="relative z-10">
-        <Navbar />
-        <Hero />
-        <About />
-        <Projects />
-        <Contact />
-      </div>
+      <section id="sobre">
+        <h2>Sobre</h2>
+        {about.map((p) => (
+          <p key={p}>{p}</p>
+        ))}
+        <div className="award">
+          <p className="award-title">
+            {award.title} <span>{award.issuer}, {award.date}</span>
+          </p>
+          <p>{award.text}</p>
+        </div>
+      </section>
 
+      <section id="trabalho">
+        <h2>Trabalho</h2>
+        <p className="muted">
+          Os sistemas da Aure Digital são privados. Aqui está o problema, o que eu fiz e com o quê.
+        </p>
+        {cases.map((c) => (
+          <article key={c.title} className="case">
+            <div className="case-head">
+              <h3>{c.title}</h3>
+              <span>{c.where}, {c.period}</span>
+            </div>
+            <p>{c.summary}</p>
+            <ul>
+              {c.points.map((pt) => (
+                <li key={pt}>{pt}</li>
+              ))}
+            </ul>
+            <p className="stack">{c.stack.join(" / ")}</p>
+            {c.images && (
+              <div className="shots">
+                {c.images.map((img) => (
+                  <a key={img.src} href={img.src} target="_blank" rel="noreferrer">
+                    <Image src={img.src} alt={img.alt} width={640} height={400} />
+                  </a>
+                ))}
+              </div>
+            )}
+          </article>
+        ))}
+      </section>
+
+      <section id="habilidades">
+        <h2>Habilidades</h2>
+        <dl className="skills">
+          {skills.map((s) => (
+            <div key={s.label}>
+              <dt>{s.label}</dt>
+              <dd>{s.items}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section id="contato">
+        <h2>Contato</h2>
+        <p>
+          Aberto a vagas de Full Stack ou Back-end, remoto ou híbrido. O jeito mais rápido de falar comigo é por{" "}
+          <a href={`mailto:${profile.email}`}>{profile.email}</a> ou pelo{" "}
+          <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>.
+        </p>
+      </section>
+
+      <footer>{profile.fullName}, {new Date().getFullYear()}</footer>
     </main>
   );
 }
