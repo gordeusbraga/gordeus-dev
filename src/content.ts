@@ -1,7 +1,7 @@
 export const profile = {
   name: "Matheus Braga",
   fullName: "Matheus Braga Carraro Pedrosa",
-  role: "Desenvolvedor Full Stack Sênior",
+  role: "Desenvolvedor Full Stack",
   location: "Belo Horizonte, MG",
   email: "matheusbcp.dev@gmail.com",
   linkedin: "https://www.linkedin.com/in/matheusbragadev",
@@ -11,7 +11,7 @@ export const profile = {
 
 export const about = [
   "Trabalho com sistemas de ponta a ponta: entendo a regra de negócio, modelo o banco, construo a API e a interface, faço o deploy e cuido da operação.",
-  "Meu forte é o que fica por baixo da tela: banco bem modelado (PostgreSQL, multi-tenancy com RLS, consultas que aguentam centenas de milhares de registros), integrações que sobrevivem a rate limit e token expirado, e segurança pensada antes da primeira linha de código.",
+  "Meu forte é o que fica por baixo da tela: banco bem modelado (PostgreSQL, multi-tenancy com RLS, consultas rápidas em tabelas com mais de 100 mil registros), integrações que sobrevivem a rate limit e token expirado, e segurança pensada antes da primeira linha de código.",
   "Também sou quem vai atrás da causa quando algo quebra em produção e ninguém sabe por quê.",
 ];
 
@@ -38,11 +38,11 @@ export const cases: Case[] = [
     where: "Aure Digital",
     period: "2026, em andamento",
     summary:
-      "A empresa tinha 8 projetos de banco em 3 regiões, com as mesmas integrações sincronizadas em até 3 sistemas diferentes e três modelos de login. Sou responsável pela arquitetura que junta tudo numa base única.",
+      "Os sistemas da empresa cresceram separados, cada um com seu banco, seu login e suas integrações. Sou responsável pela arquitetura e pelo plano de migração que juntam tudo numa base única, com login central.",
     points: [
       "Padrão de camadas por fonte, núcleo comum, domínio e marts, para cada integração (HubSpot, ClickUp, Meta Ads, Google Ads, Omie) entrar uma vez só.",
       "Controle de acesso por área, cargo e escopo aplicado no próprio banco, com chaves de API para os produtos dos clientes.",
-      "Roadmap por fases com registro de decisões: backup fora do provedor com teste de restauração, MFA e inventário de segredos.",
+      "Plano de migração por fases, com registro das decisões de arquitetura.",
     ],
     stack: ["PostgreSQL", "Supabase", "Node.js", "Docker"],
   },
@@ -64,11 +64,11 @@ export const cases: Case[] = [
     where: "Aure Digital",
     period: "set. 2026 até hoje",
     summary:
-      "Reescrita de um sistema legado de cerca de 60 telas, reduzido ao que a operação realmente usa: acompanhar 364 projetos de mídia paga pelos dias sem otimização, saldo e investimento.",
+      "Reescrita de um sistema legado de cerca de 60 telas, reduzido ao que a operação realmente usa: acompanhar os projetos de mídia paga pelos dias sem otimização, saldo e investimento.",
     points: [
       "Pipelines agendados entre ClickUp, Meta Ads, Google Ads e HubSpot, com carga incremental e registro de cada execução.",
       "Regras de negócio em funções puras, cobertas por mais de 100 testes automatizados.",
-      "8 papéis de acesso com RBAC no backend e RLS no banco.",
+      "Acesso por papel, com RBAC no backend e RLS no banco.",
     ],
     stack: ["Next.js", "Express", "TypeScript", "PostgreSQL", "Vitest", "Nginx"],
   },
@@ -92,8 +92,8 @@ export const cases: Case[] = [
     summary:
       "Sistema de planejamento e aprovação de conteúdo que substituiu o Notion da agência.",
     points: [
-      "Fluxo de aprovação com 10 estados e controle da cota de posts contratada por cada cliente.",
-      "Link público de aprovação sem login, desenhado a partir de uma modelagem de ameaças com 9 vetores.",
+      "Fluxo de aprovação e controle da cota de posts contratada por cada cliente.",
+      "Link público de aprovação sem login, desenhado a partir de uma modelagem de ameaças.",
       "Testes de isolamento entre clientes e testes E2E no CI, que também barra o build se uma chave secreta vazar para o front-end.",
     ],
     stack: ["Next.js", "Express", "Supabase", "Playwright"],

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 const siteUrl = "https://gordeusdev.vercel.app";
-const title = "Matheus Braga | Desenvolvedor Full Stack Sênior";
+const title = "Matheus Braga | Desenvolvedor Full Stack";
 const description =
-  "Matheus Braga, desenvolvedor full stack sênior em Belo Horizonte. Sistemas web de ponta a ponta com TypeScript, Node.js, Next.js e PostgreSQL, com foco em banco de dados, integrações e segurança.";
+  "Matheus Braga, desenvolvedor full stack em Belo Horizonte. Sistemas web de ponta a ponta com TypeScript, Node.js, Next.js e PostgreSQL, com foco em banco de dados, integrações e segurança.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -15,7 +15,6 @@ export const metadata: Metadata = {
   keywords: [
     "Matheus Braga",
     "desenvolvedor full stack",
-    "desenvolvedor full stack sênior",
     "Belo Horizonte",
     "TypeScript",
     "Node.js",
@@ -30,7 +29,7 @@ export const metadata: Metadata = {
     siteName: "Matheus Braga",
     title,
     description,
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Matheus Braga, Desenvolvedor Full Stack Sênior" }],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Matheus Braga, Desenvolvedor Full Stack" }],
   },
   twitter: {
     card: "summary_large_image",
